@@ -2535,6 +2535,41 @@ vec<2, T> point2line_intersection(const vec<2, T>& p1, const vec<2, T>& p2, cons
 
 template<typename T>
 inline
+vec<2, T> point2line_intersection2(const vec<2, T>& p1, const vec<2, T>& p2, const vec<2, T>& p3, const vec<2, T>& p4, bool& has_result)
+{
+    float x1 = p1.x();
+    float x2 = p2.x();
+    float x3 = p3.x();
+    float x4 = p4.x();
+
+    float y1 = p1.y();
+    float y2 = p2.y();
+    float y3 = p3.y();
+    float y4 = p4.y();
+
+    float div = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4);
+
+    float xp = (x1 * y2 - y1 * x2) * (x3 - x4) - (x1 - x2) * (x3 * y4 - y3 * x4);
+    float yp = (x1 * y2 - y1 * x2) * (y3 - y4) - (y1 - y2) * (x3 * y4 - y3 * x4);
+
+    if(fabs(div) <= 0.001)
+    {
+        has_result = false;
+        xp = 0;
+        yp = 0;
+    }
+    else
+    {
+        has_result = true;
+        xp /= div;
+        yp /= div;
+    }
+
+    return {xp, yp};
+}
+
+template<typename T>
+inline
 float point2circle_shortest_distance(const vec<2, T>& centre, float radius, const vec<2, T>& point)
 {
     return fabs((point - centre).length() - radius);
