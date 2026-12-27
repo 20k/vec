@@ -1273,6 +1273,8 @@ vec<N, T> val_to_vec(float val)
 
     return ret;
 }
+
+#ifdef VEC_RAND
 inline float randf_s()
 {
     return (float)rand() / (RAND_MAX + 1.f);
@@ -1284,6 +1286,7 @@ inline float randf_s(float M, float N)
 {
     return M + (rand() / ( (RAND_MAX + 1.f) / (N-M) ) ) ;
 }
+#endif
 
 ///https://stackoverflow.com/questions/2328258/cumulative-normal-distribution-function-in-c-c
 inline float normal_cdf(float value)
@@ -1294,9 +1297,11 @@ inline float normal_cdf(float value)
 template<int N, typename T>
 bool any_nan(const vec<N, T>& v)
 {
+    using namespace std;
+
     for(int i=0; i<N; i++)
     {
-        if(std::isnan(v.v[i]))
+        if(isnan(v.v[i]))
             return true;
     }
 
@@ -1321,6 +1326,7 @@ bool rect_intersect(vec2f a1, vec2f a2, vec2f b1, vec2f b2)
            a1.y() < b2.y() && a2.y() > b1.y();
 }
 
+#ifdef VEC_RAND
 template<int N, typename T>
 inline
 vec<N, T> randf(float M, float MN)
@@ -1362,6 +1368,7 @@ vec<N, T> randf()
 
     return ret;
 }
+#endif
 
 ///falls into the pidgeonhole trap
 ///and also std::minstd_rand isn't a very good rng, so will be replaced with a T at a later date
